@@ -1,0 +1,9 @@
+{
+  "name": "cruza",
+  "private": true,
+  "type": "module",
+  "description": "CRUZA - Crucigrama musical argentino. Este archivo solo sirve para ejecutar las pruebas con Node; la aplicación no necesita instalación.",
+  "scripts": {
+    "test": "node --test"
+  }
+}

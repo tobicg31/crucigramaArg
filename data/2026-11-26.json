@@ -1,0 +1,30 @@
+{
+  "title": "Desafío #003 — Clásicos del Rock",
+  "words": [
+    {
+      "answer": "CALAMARO",
+      "solutionLabel": "Andrés Calamaro",
+      "hint": "El Salmón, ex Los Abuelos de la Nada y Los Rodríguez",
+      "song": "Flaca"
+    },
+    {
+      "answer": "BABASONICOS",
+      "type": "band",
+      "solutionLabel": "Babasónicos",
+      "hint": "Banda liderada por Adrián Dárgelos, autores de 'Irresponsables'",
+      "song": "Irresponsables"
+    },
+    {
+      "answer": "REDONDOS",
+      "type": "band",
+      "solutionLabel": "Patricio Rey y sus Redonditos de Ricota",
+      "hint": "Mítica banda del Indio Solari y Skay Beilinson",
+      "song": "Ji Ji Ji"
+    },
+    {
+      "answer": "DUKI",
+      "hint": "Referente del trap argentino que llenó el Bernabéu",
+      "song": "Givenchy"
+    }
+  ]
+}

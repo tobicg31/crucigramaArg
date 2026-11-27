@@ -1,0 +1,707 @@
+:root {
+  --cruza-bg: #070d17;
+  --cruza-surface: rgba(13, 24, 42, 0.86);
+  --cruza-surface-raised: #13223b;
+  --cruza-border: #23385c;
+  --cruza-text: #f8fafc;
+  --cruza-text-muted: #93a8c7;
+
+  /* Paleta Nacional: Celeste Albiceleste + Dorado Sol de Mayo */
+  --cruza-accent: #38bdf8;
+  --cruza-accent-bright: #7dd3fc;
+  --cruza-accent-ink: #041322;
+  --cruza-accent-soft: rgba(56, 189, 248, 0.16);
+  --cruza-gold: #fbbf24;
+  --cruza-gold-soft: rgba(251, 191, 36, 0.16);
+  --cruza-danger: #fb7185;
+
+  --cruza-font-display: 'Unbounded', system-ui, sans-serif;
+  --cruza-font-body: 'DM Sans', system-ui, sans-serif;
+  --cruza-radius: 16px;
+}
+
+body {
+  position: relative;
+  background: var(--cruza-bg);
+  color: var(--cruza-text);
+  font-family: var(--cruza-font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-glow {
+  position: fixed;
+  inset: -18% auto auto 50%;
+  transform: translateX(-50%);
+  width: 820px;
+  height: 440px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.16) 0%,
+    rgba(251, 191, 36, 0.06) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---------- Header ---------- */
+
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14);
+  margin-bottom: 1.25rem;
+}
+
+.game-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* Vinilo con franjas celeste-blanco-celeste y centro Sol de Mayo */
+.vinyl-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 35deg,
+    #0b1526 0deg 65deg,
+    #38bdf8 75deg 104deg,
+    #f8fafc 107deg 116deg,
+    #38bdf8 119deg 145deg,
+    #0b1526 155deg 245deg,
+    #38bdf8 255deg 284deg,
+    #f8fafc 287deg 296deg,
+    #38bdf8 299deg 325deg,
+    #0b1526 335deg 360deg
+  );
+  border: 2px solid var(--cruza-accent);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.32);
+}
+
+.vinyl-badge span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fde047 25%, #f59e0b 90%);
+  border: 2px solid #070d17;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.7);
+}
+
+/* Tipografía sólida con brillo celeste (sin caja recortada) */
+.game-logo {
+  margin: 0;
+  font-family: var(--cruza-font-display);
+  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.4);
+}
+
+.game-tagline {
+  display: inline-block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cruza-gold);
+  font-weight: 800;
+}
+
+.game-stats {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.stat-pill {
+  background: var(--cruza-surface);
+  border: 1px solid var(--cruza-border);
+  border-radius: 12px;
+  padding: 0.4rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 92px;
+}
+
+.stat-pill__label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cruza-text-muted);
+}
+
+.stat-pill__value {
+  font-family: var(--cruza-font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cruza-accent-bright);
+}
+
+.game-header__info {
+  text-align: right;
+}
+
+.game-header__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.game-header__date {
+  margin: 0;
+  color: var(--cruza-text-muted);
+  font-size: 0.88rem;
+  text-transform: capitalize;
+}
+
+/* ---------- Layout ---------- */
+
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 992px) {
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr) 410px;
+    align-items: start;
+  }
+
+  .clues-panel {
+    position: sticky;
+    top: 1.25rem;
+    max-height: calc(100vh - 2.5rem);
+    overflow-y: auto;
+  }
+}
+
+.board-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+/* ---------- Banner de pista activa ---------- */
+
+.active-clue-banner {
+  width: 100%;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1.1rem;
+  background: linear-gradient(135deg, rgba(19, 34, 59, 0.96), rgba(11, 21, 38, 0.96));
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: var(--cruza-radius);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.active-clue-banner__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.active-clue-banner__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.clue-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--cruza-accent);
+  color: var(--cruza-accent-ink);
+}
+
+.clue-type-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cruza-gold);
+}
+
+.active-clue-banner__text {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Ecualizador animado */
+.equalizer {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  opacity: 0.25;
+}
+
+.equalizer span {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--cruza-gold);
+}
+
+.equalizer.is-active {
+  opacity: 1;
+}
+
+.equalizer.is-active span {
+  animation: eqBounce 0.65s ease-in-out infinite alternate;
+}
+.equalizer.is-active span:nth-child(2) { animation-delay: 0.15s; }
+.equalizer.is-active span:nth-child(3) { animation-delay: 0.3s; }
+.equalizer.is-active span:nth-child(4) { animation-delay: 0.1s; }
+
+@keyframes eqBounce {
+  from { height: 5px; }
+  to { height: 20px; }
+}
+
+/* ---------- Botones de audio y barra de herramientas ---------- */
+
+.audio-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cruza-accent-bright);
+  font-size: 0.75rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.audio-btn--lg {
+  width: 44px;
+  height: 44px;
+  font-size: 0.95rem;
+}
+
+.audio-btn:hover,
+.audio-btn.is-playing {
+  background: var(--cruza-accent);
+  border-color: var(--cruza-accent);
+  color: var(--cruza-accent-ink);
+  transform: scale(1.06);
+}
+
+.audio-btn.is-loading {
+  border-color: var(--cruza-gold);
+  color: var(--cruza-gold);
+  animation: pulseSpin 0.8s linear infinite;
+}
+
+@keyframes pulseSpin {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.game-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.tool-btn {
+  padding: 0.5rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--cruza-border);
+  background: var(--cruza-surface);
+  color: var(--cruza-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.tool-btn:hover {
+  background: var(--cruza-surface-raised);
+  border-color: var(--cruza-accent);
+}
+
+.tool-btn--warn:hover {
+  border-color: var(--cruza-gold);
+  color: var(--cruza-gold);
+}
+
+.tool-btn--danger:hover {
+  border-color: var(--cruza-danger);
+  color: var(--cruza-danger);
+}
+
+/* ---------- Panel de pistas ---------- */
+
+.clues-panel {
+  background: var(--cruza-surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--cruza-border);
+  border-radius: var(--cruza-radius);
+  padding: 1.25rem;
+}
+
+.clues-panel__heading {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cruza-accent-bright);
+}
+
+.clues-section + .clues-section {
+  margin-top: 1.25rem;
+}
+
+.clue-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.clue-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s, border-color 0.15s, opacity 0.2s;
+}
+
+.clue-row:hover {
+  background: var(--cruza-surface-raised);
+}
+
+.clue-row.is-active {
+  background: var(--cruza-accent-soft);
+  border-color: var(--cruza-accent);
+}
+
+.clue-row.is-solved {
+  opacity: 0.6;
+}
+
+.clue-row.is-solved .clue-item__hint {
+  text-decoration: line-through;
+  text-decoration-color: var(--cruza-accent);
+}
+
+.clue-item {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  border: 0;
+  background: transparent;
+  color: var(--cruza-text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.clue-item__number {
+  flex: none;
+  min-width: 1.35rem;
+  font-weight: 800;
+  color: var(--cruza-gold);
+}
+
+.clue-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.clue-item__hint {
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.clue-item__type {
+  font-size: 0.75rem;
+  color: var(--cruza-text-muted);
+}
+
+/* ---------- Modal de victoria ---------- */
+
+.victory-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 9, 18, 0.84);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.victory-backdrop[hidden] {
+  display: none;
+}
+
+.victory-card {
+  width: 100%;
+  max-width: 460px;
+  background: #0d182a;
+  border: 1px solid var(--cruza-accent);
+  border-radius: 20px;
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(56, 189, 248, 0.22);
+}
+
+.victory-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--cruza-gold);
+}
+
+.victory-title {
+  font-family: var(--cruza-font-display);
+  margin: 0.35rem 0;
+  font-size: 1.75rem;
+}
+
+.victory-subtitle {
+  color: var(--cruza-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.victory-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.victory-metric {
+  background: var(--cruza-surface-raised);
+  border-radius: 12px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.victory-metric__value {
+  font-family: var(--cruza-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cruza-accent-bright);
+}
+
+.victory-metric__label {
+  font-size: 0.78rem;
+  color: var(--cruza-text-muted);
+}
+
+.victory-solutions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.solution-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: var(--cruza-text);
+}
+
+.solution-chip img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.victory-actions {
+  display: flex;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.btn-primary-cruza {
+  padding: 0.6rem 1.2rem;
+  border-radius: 10px;
+  border: 0;
+  background: var(--cruza-accent);
+  color: var(--cruza-accent-ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- Botón y modal de días anteriores ---------- */
+
+.header-date-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-bottom: 0.2rem;
+}
+
+.archive-trigger-btn {
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cruza-accent-bright);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.archive-trigger-btn:hover {
+  background: var(--cruza-accent);
+  color: var(--cruza-accent-ink);
+}
+
+.archive-card {
+  text-align: left;
+  max-width: 500px;
+}
+
+.archive-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.archive-title {
+  font-family: var(--cruza-font-display);
+  font-size: 1.35rem;
+  margin: 0.25rem 0 0;
+}
+
+.archive-subtitle {
+  color: var(--cruza-text-muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.archive-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.archive-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--cruza-border);
+  background: var(--cruza-surface-raised);
+  color: var(--cruza-text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.archive-item:hover,
+.archive-item.is-current {
+  border-color: var(--cruza-accent);
+  background: var(--cruza-accent-soft);
+}
+
+.archive-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.archive-item__title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.archive-item__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.archive-item__date {
+  font-size: 0.8rem;
+  color: var(--cruza-text-muted);
+  text-transform: capitalize;
+}
+
+.archive-item__status {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cruza-text-muted);
+}
+
+.archive-item__status.is-done {
+  color: #34d399;
+}
+
+.archive-item__status.is-progress {
+  color: var(--cruza-gold);
+}
+.archive-trigger-btn--gold {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--cruza-gold);
+}
+
+.archive-trigger-btn--gold:hover {
+  background: var(--cruza-gold);
+  color: var(--cruza-accent-ink);
+}
+
+.clue-badge--gold {
+  background: var(--cruza-gold);
+  color: var(--cruza-accent-ink);
+}

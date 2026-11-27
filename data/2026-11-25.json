@@ -1,0 +1,35 @@
+{
+  "title": "Desafío #002 — Íconos Nacionales",
+  "words": [
+    {
+      "answer": "SPINETTA",
+      "solutionLabel": "Luis Alberto Spinetta",
+      "hint": "El Flaco, creador de Almendra y Pescado Rabioso",
+      "song": "Muchacha Ojos de Papel"
+    },
+    {
+      "answer": "FITOPAEZ",
+      "solutionLabel": "Fito Páez",
+      "hint": "Rosarino autor del disco más vendido del rock argentino",
+      "song": "El Amor Después del Amor"
+    },
+    {
+      "answer": "SODASTEREO",
+      "type": "band",
+      "solutionLabel": "Soda Stereo",
+      "hint": "Trío histórico que llenó estadios en toda Latinoamérica",
+      "song": "De Música Ligera"
+    },
+    {
+      "answer": "WOS",
+      "hint": "Campeón de freestyle y autor de 'Arrancármelo'",
+      "song": "Arrancármelo"
+    },
+    {
+      "answer": "MERCEDES",
+      "solutionLabel": "Mercedes Sosa",
+      "hint": "La Negra, voz fundamental del folklore argentino",
+      "song": "Gracias a la Vida"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "id": 1,
+  "date": "2026-11-24",
+  "title": "Desafío #001",
+  "words": [
+    {
+      "id": 1,
+      "direction": "horizontal",
+      "row": 0,
+      "col": 0,
+      "answer": "CERATI",
+      "type": "artist",
+      "hint": "Líder de una banda de rock con fama continental",
+      "solutionLabel": "Gustavo Cerati",
+      "audio": {
+        "src": "assets/audio/c001-w1.mp3",
+        "credit": "PENDIENTE: fuente y licencia"
+      }
+    },
+    {
+      "id": 2,
+      "direction": "vertical",
+      "row": 0,
+      "col": 0,
+      "answer": "CHARLY",
+      "type": "artist",
+      "hint": "Pianista y compositor, ícono del rock nacional",
+      "solutionLabel": "Charly García",
+      "audio": {
+        "src": "assets/audio/c001-w2.mp3",
+        "credit": "PENDIENTE: fuente y licencia"
+      }
+    },
+    {
+      "id": 3,
+      "direction": "vertical",
+      "row": 0,
+      "col": 4,
+      "answer": "TINI",
+      "type": "artist",
+      "hint": "Cantante y actriz que dio el salto al pop internacional",
+      "solutionLabel": "Tini",
+      "audio": {
+        "src": "assets/audio/c001-w3.mp3",
+        "credit": "PENDIENTE: fuente y licencia"
+      }
+    },
+    {
+      "id": 4,
+      "direction": "horizontal",
+      "row": 2,
+      "col": 4,
+      "answer": "NITO",
+      "type": "artist",
+      "hint": "Voz y flauta de un dúo de folk-rock de los años 70",
+      "solutionLabel": "Nito Mestre",
+      "audio": {
+        "src": "assets/audio/c001-w4.mp3",
+        "credit": "PENDIENTE: fuente y licencia"
+      }
+    },
+    {
+      "id": 5,
+      "direction": "horizontal",
+      "row": 4,
+      "col": 0,
+      "answer": "LALI",
+      "type": "artist",
+      "hint": "Cantante y actriz del pop argentino actual",
+      "solutionLabel": "Lali",
+      "audio": {
+        "src": "assets/audio/c001-w5.mp3",
+        "credit": "PENDIENTE: fuente y licencia"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+    "title": "Desafio Callejeros",
+    "words": [
+        {
+      "answer": "PATRICIO",
+      "solutionLabel": "Patricio",
+      "hint": "Vocalista de la banda",
+      "audio": {
+        "query": "Creo Callejeros"
+       }
+    },
+    {
+      "answer": "9DEJULIO",
+      "type": "song",
+      "hint": "Calle mas ancha del mundo",
+      "audio": {
+        "query": "9 de Julio Callejeros"
+       }
+    },
+    {
+      "answer": "SED",
+      "type": "song",
+      "hint": "Que tenes cuando no tomaste agua",
+      "audio": {
+        "query": "Sed Callejeros"
+       }
+    },
+    {
+      "answer": "SEXOANAL",
+      "type": "song",
+      "hint": "Lo que esta prohibido entre mamá y papá",
+      "audio": {
+        "query": "Prohibido Callejeros"
+       }
+    }
+    ]
+}
